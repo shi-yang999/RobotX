@@ -71,7 +71,8 @@ function openModal(title, description, robot, demo = false) {
 }
 $('#watch').onclick = () => openModal(
   ['Unitree Go2 · 上下台阶', 'Unitree Go2 · Stair climbing'][lang],
-  ['MuJoCo 仿真录像。Go2 使用 ONNX 运动策略，在台阶上连续行走。', 'MuJoCo simulation of Go2 walking up and down steps using an ONNX control policy.'][lang],
+  ['在这段 MuJoCo 仿真中，Go2 的 ONNX 运动策略根据前进指令、机身姿态和关节状态，协调四条腿上下台阶。',
+   'In this MuJoCo simulation, an ONNX control policy guides Go2 up and down the stairs. It uses the forward command, body orientation and joint states to coordinate all four legs.'][lang],
   null, true
 );
 $('#credits').onclick = () => openModal($('#credits').textContent,

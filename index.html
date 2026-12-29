@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RobotX · 移动端机器人仿真平台</title>
+  <meta name="description" content="探索 RobotX 移动端机器人仿真平台。观看 MuJoCo 仿真演示，了解四足、轮足与人形机器人的运动策略。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke-linejoin="round" d="M6 4 20 12 6 20z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><img src="assets/mark.svg" alt="">RobotX</a>
+      <nav id="nav">
+        <a class="current" href="#overview" data-en="Overview">项目概览</a>
+        <a href="#robots" data-en="Robots">机器人库</a>
+        <a href="#guide" data-en="Getting started">使用指南</a>
+        <a href="#faq" data-en="FAQ">常见问题</a>
+      </nav>
+      <div class="tools">
+        <button id="lang" aria-label="Switch to English">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span data-en="中文">EN</span>
+        </button>
+        <button id="menu" aria-label="菜单 / Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="overview">
+      <div class="floor"></div>
+      <div class="wrap hero">
+        <div class="intro">
+          <h1>Robot<span>X</span></h1>
+          <h2 data-en="Robot simulation on mobile">移动端机器人仿真平台</h2>
+          <p data-en="Explore robot models, run ONNX control policies and steer robots in real time with MuJoCo on your phone.">基于 MuJoCo 物理引擎，在手机上加载机器人模型，运行 ONNX 运动策略，实时操控虚拟机器人。</p>
+          <div class="actions">
+            <button class="primary" id="watch"><svg><use href="#play"/></svg><span data-en="Watch demo">观看演示</span></button>
+            <a class="secondary" href="#robots"><span data-en="Explore robots">探索机器人</span><svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="showcase" role="group" aria-label="机器人展示 / Featured robots">
+          <div class="stage">
+            <div class="orbit"></div>
+            <img id="featured" src="assets/go2.webp" fetchpriority="high" draggable="false" alt="Unitree Go2">
+            <div class="callout"><i></i><span aria-live="polite" id="caption">Unitree Go2</span></div>
+            <svg class="axes" viewBox="0 0 78 74" aria-hidden="true">
+              <path d="M36 46V13m-3 5 3-5 3 5M36 46 8 59m3-6-3 6 7 1M36 46l29 13m-7 1 7-1-3-6"/>
+              <circle cx="36" cy="46" r="2"/>
+              <text x="32" y="10">Z</text><text x="0" y="70">X</text><text x="66" y="70">Y</text>
+            </svg>
+          </div>
+          <div class="controls">
+            <button id="prev" aria-label="上一款 / Previous"><svg><use href="#arrow"/></svg></button>
+            <span id="number">01</span><div class="track"><i></i></div><span>03</span>
+            <button id="next" aria-label="下一款 / Next"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="robots" class="wrap block">
+      <div class="section-title">
+        <h2 data-en="Robot library">机器人库</h2>
+        <div class="filters" role="group" aria-label="筛选 / Filter">
+          <button aria-pressed="true" data-en="All">全部</button>
+          <button aria-pressed="false" data-en="Quadruped">四足</button>
+          <button aria-pressed="false" data-en="Humanoid">人形</button>
+          <button aria-pressed="false" data-en="Wheeled">轮足</button>
+        </div>
+      </div>
+      <div id="cards"></div>
+    </section>
+    <section id="guide">
+      <div class="wrap block">
+        <h2 data-en="Getting started">使用指南</h2>
+        <p data-en="Try the built-in Go2 model in the RobotX HarmonyOS test app.">以 RobotX 鸿蒙测试版内置的 Go2 模型为例。</p>
+        <ol>
+          <li><h3 data-en="Open a model">打开模型</h3><p data-en="From the home screen, open the plugin library, select Models, and choose Unitree Go2.">在首页进入「插件库」，切换到「模型」，选择内置示例 Unitree Go2。</p></li>
+          <li><h3 data-en="Inspect the robot">观察机器人</h3><p data-en="In Browse mode, drag to orbit the camera. Switch views to inspect the body and joints.">在「浏览」模式下拖动画面旋转视角，切换预设视角，观察机器人本体和关节。</p></li>
+          <li><h3 data-en="Start moving">操控机器人</h3><p data-en="In Control mode, press Play. Use the joystick to steer, then reset to return to the starting pose.">切换到「操控」模式，点击播放，用摇杆控制运动方向。点击重置可回到初始姿态。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap block" id="faq">
+      <h2 data-en="Frequently asked questions">常见问题</h2>
+      <div>
+        <details><summary data-en="Can I try RobotX on my phone?">现在可以在手机上安装 RobotX 吗？</summary><p data-en="RobotX is in testing. The HarmonyOS debug build only works on registered test devices. There is no public download here yet.">RobotX 目前处于测试阶段。鸿蒙调试包仅适用于登记过的测试设备，本站暂未提供公开下载。</p></details>
+        <details><summary data-en="Does RobotX control physical robots?">RobotX 能直接控制实体机器人吗？</summary><p data-en="The controls shown here act on virtual robots in a MuJoCo simulation. The demo shows simulated motion.">页面演示中的摇杆和运动策略作用于 MuJoCo 仿真环境里的虚拟机器人。演示视频来自仿真运行记录。</p></details>
+        <details><summary data-en="Is an internet connection required?">仿真时需要联网吗？</summary><p data-en="Built-in examples and installed plugins run locally. Searching for and downloading new plugins in the online edition requires access to the plugin server.">内置示例和已安装的插件在本机运行。联网版搜索和下载新插件时需要连接插件服务器。</p></details>
+        <details><summary data-en="How do I import a plugin?">怎样导入本地插件？</summary><p data-en="Choose Install ZIP in the plugin library and select a compatible RobotX package. Only use plugins from a trusted source.">打开「插件库」，点击「安装 ZIP」，选择符合 RobotX 插件格式的本地压缩包。请使用来源可信的插件。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="#overview"><img src="assets/mark.svg" alt="">RobotX</a>
+    <button id="credits" data-en="Model credits">模型与素材说明</button>
+    <a href="#overview"><span data-en="Back to top">返回顶部</span> ↑</a>
+  </div></footer>
+  <dialog id="modal" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h2 id="dialogTitle"></h2>
+      <button id="dismiss" aria-label="关闭 / Close" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <video controls playsinline muted preload="none" src="assets/go2-steps.mp4" hidden></video>
+    <img id="detail" alt="" hidden>
+    <p id="description"></p>
+  </dialog>
+</body>
+</html>

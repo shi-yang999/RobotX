@@ -1,3 +1,7 @@
+<a name="zh-cn"></a>
+
+**简体中文** · [English](#english)
+
 # RobotX · 移动端机器人仿真平台
 
 [访问 RobotX 官网](https://shi-yang999.github.io/RobotX/) · [观看 Go2 上下台阶](https://shi-yang999.github.io/RobotX/assets/go2-steps.mp4) · [浏览机器人库](https://shi-yang999.github.io/RobotX/#robots)
@@ -21,3 +25,35 @@ RobotX 是一款手机端机器人仿真应用。你可以用虚拟摇杆控制�
 本仓库提供中英文官网源码、模型渲染图和演示录像，不包含手机应用源码或安装包。
 
 模型库展示宇树 Go2、G1、B2-W，云深处 Lite3、M20，以及众擎 T800。图片根据仿真模型渲染，材质和配色用于示意。视频展示 MuJoCo 中的策略运行结果。各品牌和商标归相应权利人所有。
+
+---
+
+<a name="english"></a>
+
+[简体中文](#zh-cn) · **English**
+
+# RobotX · Robot Simulation on Your Phone
+
+[Visit RobotX](https://shi-yang999.github.io/RobotX/) · [Watch Go2 climb stairs](https://shi-yang999.github.io/RobotX/assets/go2-steps.mp4) · [Explore the robot library](https://shi-yang999.github.io/RobotX/#robots)
+
+RobotX lets you control simulated robots on your phone. Use the on-screen joystick to walk and turn, or switch camera angles to see where each foot lands as the robot climbs up and down stairs.
+
+| Unitree Go2 · Quadruped | Unitree G1 · Humanoid | DEEP Robotics M20 · Wheeled quadruped |
+| :---: | :---: | :---: |
+| <img src="assets/go2.webp" width="240" alt="Unitree Go2 quadruped"> | <img src="assets/g1.webp" width="240" alt="Unitree G1 humanoid"> | <img src="assets/m20.webp" width="240" alt="DEEP Robotics M20 wheeled quadruped"> |
+| Watch Go2 navigate stairs automatically or take over with the joystick. | Play a dance routine to see how the torso and legs move together. | Use the joystick to drive forward, reverse and steer. |
+
+## How the simulation works
+
+As Go2 climbs stairs, RobotX feeds the robot’s body and joint states, along with the commanded forward speed, into an ONNX model. RobotX converts the model’s output into target joint angles. MuJoCo then computes the robot’s next pose from the forces at the joints and the contact between its feet and the stairs.
+
+## Try RobotX
+
+- **Web demo**<br>
+  Open the [website](https://shi-yang999.github.io/RobotX/), select **EN**, then **Watch demo** to play the simulation recording. The robot library describes each robot and its movements.
+- **Mobile controls**<br>
+  The HarmonyOS test build runs only on registered devices and is not available for public download. If you already have the app, follow the [getting started guide](https://shi-yang999.github.io/RobotX/#guide) to open the built-in Go2 model.
+
+This repository contains the source code for the bilingual website, robot renders and a simulation recording. The mobile app’s source code and installation packages are not included.
+
+The library features the Unitree Go2, G1 and B2-W, the DEEP Robotics Lite3 and M20, and the EngineAI T800. The images are renders of simulation models with illustrative materials and colors. The video shows a control policy running in MuJoCo. All brands and trademarks belong to their respective owners.
